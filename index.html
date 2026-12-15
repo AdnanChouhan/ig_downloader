@@ -2,24 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060810" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>InstaVault • Built by Mohammed Adnan</title>
   <style>
     :root {
       --bg: #060810;
-      --card: rgba(15, 21, 36, 0.82);
-      --surface: rgba(10, 15, 28, 0.85);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.18);
+      --card: rgba(15, 21, 36, 0.86);
+      --surface: rgba(10, 15, 28, 0.9);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent-grad: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
       --brand-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #dd2a7b 100%);
     }
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -30,58 +33,63 @@
         radial-gradient(circle at 50% 50%, rgba(129, 52, 175, 0.12), transparent 60%),
         var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
     }
     .shell {
       width: 100%;
       max-width: 490px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .card {
       background: var(--card);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
     }
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
+      min-width: 0;
     }
     .logo-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: var(--accent-grad);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(221, 42, 123, 0.38);
+      box-shadow: 0 10px 24px rgba(221, 42, 123, 0.35);
     }
-    h1 { margin: 0; font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; }
-    p.sub { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    p.sub { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; }
     .detect-pill {
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: #cbd5e1;
       white-space: nowrap;
-      transition: all 0.2s;
     }
     .detect-pill.story {
       background: rgba(245, 133, 41, 0.16);
@@ -97,13 +105,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .input-wrap {
       position: relative;
@@ -118,12 +126,13 @@
     }
     input[type="url"] {
       width: 100%;
-      padding: 13px 106px 13px 40px;
+      min-height: 48px;
+      padding: 12px 110px 12px 40px;
       border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 16px; /* Prevents iOS/Android auto-zoom on focus */
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -133,32 +142,34 @@
     }
     .input-actions {
       position: absolute;
-      right: 8px;
+      right: 7px;
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
     .mini-btn {
-      padding: 6px 9px;
-      border-radius: 8px;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s;
     }
-    .mini-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .clear-btn { display: none; padding: 6px 8px; color: #94a3b8; }
+    .mini-btn:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.16); }
+    .clear-btn { display: none; padding: 6px 10px; color: #cbd5e1; }
     .mode-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .mode-card {
+      min-height: 68px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: center;
       gap: 4px;
       padding: 12px 14px;
       border-radius: 14px;
@@ -168,52 +179,53 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .mode-card:hover { border-color: var(--border-hover); }
+    .mode-card:active { transform: scale(0.98); }
     .mode-card.active {
       border-color: #dd2a7b;
-      background: linear-gradient(145deg, rgba(221, 42, 123, 0.18), rgba(129, 52, 175, 0.12));
+      background: linear-gradient(145deg, rgba(221, 42, 123, 0.2), rgba(129, 52, 175, 0.14));
       color: #fff;
       box-shadow: 0 0 0 1px #dd2a7b;
     }
     .mode-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 600;
       font-size: 0.9rem;
     }
     .mode-desc {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
-    .mode-card.active .mode-desc { color: #f1f5f9; opacity: 0.85; }
+    .mode-card.active .mode-desc { color: #f1f5f9; opacity: 0.9; }
     select {
       width: 100%;
-      padding: 12px 14px;
+      min-height: 48px;
+      padding: 11px 14px;
       border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 16px; /* Prevents mobile auto-zoom */
       outline: none;
-      transition: border-color 0.2s;
     }
     select:focus { border-color: #dd2a7b; }
     .hint {
-      margin-top: 6px;
-      font-size: 0.76rem;
+      margin-top: 7px;
+      font-size: 0.78rem;
       color: #fbbf24;
       display: none;
     }
     .submit-btn {
-      margin-top: 22px;
+      margin-top: 20px;
       width: 100%;
+      min-height: 52px;
       padding: 14px;
       border: none;
       border-radius: 14px;
       background: var(--accent-grad);
       color: white;
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -223,7 +235,7 @@
       box-shadow: 0 12px 28px rgba(221, 42, 123, 0.35);
       transition: transform 0.15s, opacity 0.2s;
     }
-    .submit-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .submit-btn:active { transform: scale(0.985); }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .progress-track {
       margin-top: 14px;
@@ -255,7 +267,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     #status {
       margin-top: 12px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       min-height: 20px;
       text-align: center;
       color: #93c5fd;
@@ -264,9 +276,8 @@
     .error { color: #fda4af !important; }
     .success { color: #6ee7b7 !important; }
 
-    /* Recent History */
     .history-box {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       display: none;
@@ -275,31 +286,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .clear-hist {
+      min-height: 30px;
       background: none;
       border: none;
-      color: #64748b;
-      font-size: 0.74rem;
+      color: #94a3b8;
+      font-size: 0.76rem;
       cursor: pointer;
-      padding: 0;
+      padding: 4px 6px;
     }
-    .clear-hist:hover { color: #cbd5e1; }
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .history-list { display: flex; flex-direction: column; gap: 6px; }
     .history-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 11px;
+      gap: 8px;
+      padding: 9px 12px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.05);
@@ -310,49 +318,43 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 75%;
+      flex: 1;
     }
     .history-tag {
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       background: rgba(221, 42, 123, 0.18);
       color: #f9a8d4;
+      flex-shrink: 0;
     }
 
-    /* Creator Footer Card */
     .creator-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
+      gap: 10px;
+      padding: 12px 16px;
       border-radius: 16px;
-      background: rgba(15, 21, 36, 0.65);
+      background: rgba(15, 21, 36, 0.75);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
     }
-    .creator-id {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .creator-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .ma-emblem {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: var(--brand-grad);
       display: grid;
       place-items: center;
       box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
       flex-shrink: 0;
     }
-    .creator-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .creator-text { display: flex; flex-direction: column; min-width: 0; }
     .built-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -361,16 +363,27 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: #f8fafc;
-      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .version-chip {
-      font-size: 0.72rem;
+    .share-chip {
+      min-height: 34px;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 9px;
-      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .share-chip:active { transform: scale(0.97); }
+
+    @media (max-width: 400px) {
+      .card { padding: 18px 16px; border-radius: 18px; }
+      .mode-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -380,7 +393,7 @@
       <div class="top-bar">
         <div class="brand-left">
           <div class="logo-badge">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M12 7v7"></path>
               <polyline points="8.5 11.5 12 15 15.5 11.5"></polyline>
@@ -403,7 +416,7 @@
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
           </svg>
-          <input id="url" type="url" placeholder="Paste Reel, Post, or Story URL..." required />
+          <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste Reel, Post, or Story URL..." required />
           <div class="input-actions">
             <button type="button" class="mini-btn clear-btn" id="clearBtn" title="Clear URL">×</button>
             <button type="button" class="mini-btn" id="pasteBtn">Paste</button>
@@ -412,7 +425,7 @@
 
         <label>Output Format</label>
         <div class="mode-grid">
-          <div class="mode-card active" data-mode="video">
+          <div class="mode-card active" data-mode="video" role="button" tabindex="0">
             <div class="mode-title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="23 7 16 12 23 17 23 7"></polygon>
@@ -422,7 +435,7 @@
             </div>
             <span class="mode-desc">Original HD video + audio</span>
           </div>
-          <div class="mode-card" data-mode="audio">
+          <div class="mode-card" data-mode="audio" role="button" tabindex="0">
             <div class="mode-title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"></path>
@@ -470,7 +483,6 @@
       </div>
     </div>
 
-    <!-- Custom "Built by Mohammed Adnan" Logo Badge -->
     <footer class="creator-footer">
       <div class="creator-id">
         <div class="ma-emblem" title="MA Monogram">
@@ -485,7 +497,7 @@
           <span class="creator-name">Mohammed Adnan</span>
         </div>
       </div>
-      <span class="version-chip">v2.0</span>
+      <button type="button" class="share-chip" id="shareBtn">Share App</button>
     </footer>
   </div>
 
@@ -505,6 +517,7 @@
     const modeInput = document.getElementById("mode");
     const historyBox = document.getElementById("historyBox");
     const historyList = document.getElementById("historyList");
+    const shareBtn = document.getElementById("shareBtn");
 
     function inspectUrl(val) {
       const lower = val.trim().toLowerCase();
@@ -536,10 +549,17 @@
     });
 
     document.querySelectorAll(".mode-card").forEach(card => {
-      card.addEventListener("click", () => {
+      const selectMode = () => {
         document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
         card.classList.add("active");
         modeInput.value = card.dataset.mode;
+      };
+      card.addEventListener("click", selectMode);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectMode();
+        }
       });
     });
 
@@ -551,6 +571,23 @@
       } catch {
         urlInput.focus();
       }
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "InstaVault — Built by Mohammed Adnan",
+        text: "Download Instagram Reels, MP3 audio, and Stories:",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const oldText = shareBtn.textContent;
+        shareBtn.textContent = "Copied!";
+        setTimeout(() => { shareBtn.textContent = oldText; }, 1600);
+      } catch {}
     });
 
     function renderHistory() {
