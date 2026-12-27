@@ -1,679 +1,549 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060810" />
+  <meta name="theme-color" content="#cde29b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="InstaVault" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f58529'/%3E%3Cstop offset='52%25' stop-color='%23dd2a7b'/%3E%3Cstop offset='100%25' stop-color='%238134af'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 43V21l10 13 10-13v22' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 43l6-22 6 22' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40.5 36h7' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f58529'/%3E%3Cstop offset='52%25' stop-color='%23dd2a7b'/%3E%3Cstop offset='100%25' stop-color='%238134af'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 43V21l10 13 10-13v22' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 43l6-22 6 22' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40.5 36h7' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>InstaVault • Built by Mohammed Adnan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a0d24'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%236e1838' stroke-width='2'/%3E%3Cpath d='M14 43V21l9 13 9-13v22' fill='none' stroke='%23fbfdf4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 43l6-22 6 22' fill='none' stroke='%23cde29b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40.5 36h7' fill='none' stroke='%23cde29b' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>InstaVault — Mohammed Adnan</title>
   <style>
     :root {
-      --bg: #060810;
-      --card: rgba(15, 21, 36, 0.86);
-      --surface: rgba(10, 15, 28, 0.9);
-      --border: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(255, 255, 255, 0.2);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent-grad: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
-      --brand-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #dd2a7b 100%);
+      --page: #cde29b;
+      --page-soft: #dcebb8;
+      --page-text: #6b3044;
+      --progress: #b3d16f;
+      --paper: #fbfdf4;
+      --line: #dde6c4;
+      --wine: #4a0d24;
+      --wine-hover: #6e1838;
+      --wine-soft: #7a4a58;
+      --red: #b3123f;
+      --face: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
     }
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(221, 42, 123, 0.2), transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(129, 52, 175, 0.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      padding:
-        max(14px, env(safe-area-inset-top))
-        max(14px, env(safe-area-inset-right))
-        max(18px, env(safe-area-inset-bottom))
-        max(14px, env(safe-area-inset-left));
+      background: var(--page);
+      color: var(--wine);
+      font: 16px/1.45 var(--face);
+      padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
     }
-    .shell {
-      width: 100%;
-      max-width: 490px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
-    }
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .logo-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--accent-grad);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(221, 42, 123, 0.35);
-    }
-    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    p.sub { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; }
-    .detect-pill {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .detect-pill.story {
-      background: rgba(245, 133, 41, 0.16);
-      border-color: rgba(245, 133, 41, 0.45);
-      color: #fdba74;
-    }
-    .detect-pill.reel {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-    }
-    label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      margin-top: 16px;
-    }
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-wrap svg.link-icon {
-      position: absolute;
-      left: 14px;
-      color: #64748b;
-      pointer-events: none;
-    }
-    input[type="url"] {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 110px 12px 40px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 16px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input[type="url"]:focus {
-      border-color: #dd2a7b;
-      box-shadow: 0 0 0 3px rgba(221, 42, 123, 0.2);
-    }
-    .input-actions {
-      position: absolute;
-      right: 7px;
-      display: flex;
-      gap: 6px;
-    }
-    .mini-btn {
-      min-height: 34px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .mini-btn:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.16); }
-    .clear-btn { display: none; padding: 6px 10px; color: #cbd5e1; }
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .mode-card {
-      min-height: 68px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: #cbd5e1;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .mode-card:active { transform: scale(0.98); }
-    .mode-card.active {
-      border-color: #dd2a7b;
-      background: linear-gradient(145deg, rgba(221, 42, 123, 0.2), rgba(129, 52, 175, 0.14));
-      color: #fff;
-      box-shadow: 0 0 0 1px #dd2a7b;
-    }
-    .mode-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .mode-desc {
-      font-size: 0.73rem;
-      color: var(--muted);
-    }
-    .mode-card.active .mode-desc { color: #f1f5f9; opacity: 0.9; }
-    select {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 16px;
-      outline: none;
-    }
-    select:focus { border-color: #dd2a7b; }
-    .hint {
-      margin-top: 7px;
-      font-size: 0.78rem;
-      color: #fbbf24;
-      display: none;
-    }
-    .submit-btn {
-      margin-top: 20px;
-      width: 100%;
-      min-height: 52px;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: var(--accent-grad);
-      color: white;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      box-shadow: 0 12px 28px rgba(221, 42, 123, 0.35);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-    .submit-btn:active { transform: scale(0.985); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .progress-track {
-      margin-top: 14px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      display: none;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 35%;
-      border-radius: 999px;
-      background: var(--accent-grad);
-      animation: slide 1.2s ease-in-out infinite;
-    }
-    @keyframes slide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(320%); }
-    }
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2.5px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    #status {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      min-height: 20px;
-      text-align: center;
-      color: #93c5fd;
-      word-break: break-word;
-    }
-    .error { color: #fda4af !important; }
-    .success { color: #6ee7b7 !important; }
+    .page { max-width: 680px; margin: 0 auto; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
-    .history-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: none;
-    }
-    .history-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .clear-hist {
-      min-height: 30px;
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 0.76rem;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-    .history-list { display: flex; flex-direction: column; gap: 6px; }
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-    .history-item span.name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-    .history-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(221, 42, 123, 0.18);
-      color: #f9a8d4;
-      flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; }
+    h1 {
+      margin: clamp(28px, 8vh, 72px) 0 20px;
+      font-size: clamp(2rem, 8vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
-    .creator-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: rgba(15, 21, 36, 0.75);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
+    .link-row { display: flex; background: var(--paper); border-radius: 12px; padding: 6px; }
+    .link-row:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+    #urlInput {
+      flex: 1; min-width: 0; height: 48px; padding: 0 12px;
+      border: 0; background: none; color: var(--wine); outline: none;
     }
-    .creator-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .ma-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--brand-grad);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
-      flex-shrink: 0;
+    #urlInput::placeholder { color: var(--wine-soft); }
+    .plain { border: 0; background: none; padding: 0 12px; min-height: 44px; color: var(--wine-soft); }
+    .plain:hover { color: var(--wine); text-decoration: underline; }
+    .primary {
+      border: 0; border-radius: 8px; padding: 0 20px; min-height: 44px;
+      background: var(--wine); color: var(--page); font-weight: 700; white-space: nowrap;
     }
-    .creator-text { display: flex; flex-direction: column; min-width: 0; }
-    .built-label {
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-    .creator-name {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #f8fafc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .share-chip {
-      min-height: 34px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 6px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .share-chip:active { transform: scale(0.97); }
+    .primary:hover { background: var(--wine-hover); }
+    .primary:disabled { opacity: 0.6; cursor: wait; }
 
-    @media (max-width: 400px) {
-      .card { padding: 18px 16px; border-radius: 18px; }
-      .mode-grid { grid-template-columns: 1fr; }
+    details { margin-top: 10px; color: var(--page-text); font-size: 0.92rem; }
+    summary { cursor: pointer; padding: 8px 0; width: fit-content; }
+    details p { margin: 0 0 8px; max-width: 60ch; }
+    details select {
+      min-height: 44px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--wine-soft); background: var(--paper); color: var(--wine);
+    }
+
+    #status { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: var(--page-soft); }
+    #status.error { background: var(--paper); color: var(--red); }
+
+    .result { margin-top: 24px; background: var(--paper); color: var(--wine); border-radius: 12px; overflow: hidden; }
+    .media { display: flex; gap: 14px; padding: 16px; align-items: center; }
+    .media img { width: 128px; height: 80px; object-fit: cover; border-radius: 6px; background: var(--line); flex: none; }
+    .media h2 {
+      margin: 0 0 4px; font-size: 1.1rem; line-height: 1.25; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .soft { color: var(--wine-soft); font-size: 0.9rem; }
+
+    .choices { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; padding: 0 16px 12px; }
+    .switch { display: inline-flex; gap: 4px; }
+    .switch button { border: 0; background: none; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--wine-soft); }
+    .switch button[aria-pressed="true"] { background: var(--wine); color: var(--page); }
+    .hint { margin: 0; padding: 0 16px 14px; }
+
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .row { position: relative; border-top: 1px solid var(--line); }
+    /* The row itself is the progress bar. */
+    .row .bar {
+      position: absolute; inset: 0; background: var(--progress);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.5s linear;
+    }
+    .row.unknown .bar { transform: scaleX(1); animation: pulse 1.2s ease-in-out infinite alternate; }
+    @keyframes pulse { from { opacity: 0.25; } to { opacity: 1; } }
+    .row .body { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 16px; min-height: 66px; }
+    .quality { font-size: 1.45rem; font-weight: 700; min-width: 5.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .note { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .row .primary.quiet { background: none; box-shadow: inset 0 0 0 1px var(--wine-soft); font-weight: 400; }
+    .from { position: relative; padding: 12px 16px 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .row.failed .note { color: var(--red); }
+    .open { color: var(--wine-soft); padding: 11px 4px; font-size: 0.9rem; }
+    .empty { padding: 16px; border-top: 1px solid var(--line); }
+    .limit { margin: 0; }
+    .carried h2 { margin: 0; padding: 14px 16px; font-size: 1rem; }
+
+    /* One recommended row leads; the others stay quieter. */
+    .row .primary { background: none; color: var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); }
+    .row .primary:hover { background: var(--page-soft); }
+    .row.pick .primary:not(.quiet) { background: var(--wine); color: var(--page); }
+    .row.pick .primary:not(.quiet):hover { background: var(--wine-hover); }
+    .row.pick { background: var(--page-soft); }
+    .row.pick .quality { font-size: 2.1rem; }
+    .row.pick .body { padding-block: 16px; }
+    .tag { font-weight: 700; }
+    .tag[hidden] + .note { margin: 0; }
+    .words { flex: 1; min-width: 0; }
+
+    .intro ol { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .intro li { counter-increment: step; }
+    .intro li::before { content: counter(step); display: block; font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
+
+    .skeleton i { display: block; background: var(--line); border-radius: 6px; height: 16px; animation: pulse 0.9s ease-in-out infinite alternate; }
+    .skeleton .pic { width: 128px; height: 80px; flex: none; }
+    .skeleton .lines { flex: 1; display: grid; gap: 10px; }
+    .skeleton .lines i:last-child { width: 40%; }
+    .line-row { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; height: 66px; border-top: 1px solid var(--line); }
+    .line-row i { width: 35%; }
+    .line-row i:last-child { width: 104px; height: 42px; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; color: var(--page-text); font-size: 0.9rem; }
+    footer .plain { color: var(--page-text); padding-right: 0; }
+    footer .plain:hover { color: var(--wine); }
+
+    @media (max-width: 520px) {
+      .link-row { flex-wrap: wrap; }
+      #urlInput { flex-basis: 60%; }
+      .link-row .primary { width: 100%; min-height: 48px; }
+      .media img { width: 96px; height: 64px; }
+      .choices { flex-direction: column; }
+      .choices { gap: 6px; }
+      .row .body { gap: 10px; padding-block: 6px; min-height: 56px; }
+      .row .primary { padding: 0 14px; }
+      .quality { font-size: 1.2rem; min-width: 4.2rem; }
+      .row.pick .quality { font-size: 1.6rem; }
+      .intro ol { grid-template-columns: 1fr; gap: 14px; }
+      .intro li { display: flex; gap: 14px; align-items: baseline; }
+      .intro li::before { font-size: 1.6rem; min-width: 1.2ch; margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .row .bar { transition: none; }
+      .row.unknown .bar { animation: none; opacity: 0.6; }
+      .skeleton i { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="card">
-      <div class="top-bar">
-        <div class="brand-left">
-          <div class="logo-badge">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M12 7v7"></path>
-              <polyline points="8.5 11.5 12 15 15.5 11.5"></polyline>
-              <line x1="8" y1="18" x2="16" y2="18"></line>
-              <circle cx="17.5" cy="6.5" r="1" fill="#ffffff" stroke="none"></circle>
-            </svg>
-          </div>
-          <div>
-            <h1>InstaVault</h1>
-            <p class="sub">Reels, MP3 Audio &amp; Story Saver</p>
-          </div>
+  <div class="page">
+    <header class="brand">
+      <svg viewBox="0 0 64 64" width="36" height="36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#4a0d24" />
+        <path d="M14 43V21l9 13 9-13v22" stroke="#fbfdf4" stroke-width="4" />
+        <path d="M38 43l6-22 6 22M40.5 36h7" stroke="#cde29b" stroke-width="4" />
+      </svg>
+      InstaVault
+    </header>
+    <main>
+      <h1>Paste a link. Keep the video.</h1>
+      <form id="form">
+        <div class="link-row">
+          <input id="urlInput" type="url" inputmode="url" autocomplete="off" aria-label="YouTube or Instagram link" placeholder="YouTube or Instagram link" required />
+          <button type="button" class="plain" id="pasteBtn">Paste</button>
+          <button type="submit" class="primary" id="fetchBtn">Show qualities</button>
         </div>
-        <span class="detect-pill" id="detectPill">Ready</span>
-      </div>
-
-      <form id="dlForm">
-        <label for="url">Instagram Link</label>
-        <div class="input-wrap">
-          <svg class="link-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste Reel, Post, or Story URL..." required />
-          <div class="input-actions">
-            <button type="button" class="mini-btn clear-btn" id="clearBtn" title="Clear URL">×</button>
-            <button type="button" class="mini-btn" id="pasteBtn">Paste</button>
-          </div>
-        </div>
-
-        <label>Output Format</label>
-        <div class="mode-grid">
-          <div class="mode-card active" data-mode="video" role="button" tabindex="0">
-            <div class="mode-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-              </svg>
-              Video (MP4)
-            </div>
-            <span class="mode-desc">Original HD video + audio</span>
-          </div>
-          <div class="mode-card" data-mode="audio" role="button" tabindex="0">
-            <div class="mode-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
-              </svg>
-              Audio (MP3)
-            </div>
-            <span class="mode-desc">Extracted 192kbps soundtrack</span>
-          </div>
-        </div>
-        <input type="hidden" id="mode" value="video" />
-
-        <label for="browser">Story Authentication</label>
-        <select id="browser">
-          <option value="">Public Link (No Login Required)</option>
-          <option value="chrome">Use Chrome Session (For Stories)</option>
-          <option value="edge">Use Edge Session (For Stories)</option>
-        </select>
-        <div class="hint" id="storyHint">Story link detected — select Chrome or Edge session above if not already chosen.</div>
-
-        <button class="submit-btn" id="submitBtn" type="submit">
-          <div class="spinner" id="spinner"></div>
-          <svg id="dlIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span id="btnText">Download Media</span>
-        </button>
-
-        <div class="progress-track" id="progressTrack">
-          <div class="progress-bar"></div>
-        </div>
-
-        <div id="status"></div>
+        <details id="loginHelp">
+          <summary>Link needs a login?</summary>
+          <p>If InstaVault is running on this Windows PC, it can use a browser where you're already signed in.</p>
+          <select id="browserSel" aria-label="Signed-in browser">
+            <option value="">Don't use a browser</option>
+            <option value="firefox">Firefox</option>
+            <option value="chrome">Chrome</option>
+            <option value="edge">Edge</option>
+          </select>
+        </details>
       </form>
+      <div id="status" role="status" hidden></div>
 
-      <div class="history-box" id="historyBox">
-        <div class="history-head">
-          <span>Recent Saves</span>
-          <button type="button" class="clear-hist" id="clearHist">Clear</button>
-        </div>
-        <div class="history-list" id="historyList"></div>
-      </div>
-    </div>
+      <section class="intro" id="intro">
+        <ol>
+          <li>Copy the link of a YouTube video or Short, or an Instagram reel or post.</li>
+          <li>Paste it above. The available qualities appear in a few seconds.</li>
+          <li>Pick one and it saves to your device.</li>
+        </ol>
+      </section>
 
-    <footer class="creator-footer">
-      <div class="creator-id">
-        <div class="ma-emblem" title="MA Monogram">
-          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-            <path d="M5 24V9L11.5 18L18 9V24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20.5 24L24.5 10L28.5 24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="21.6" y1="20" x2="27.4" y2="20" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="creator-text">
-          <span class="built-label">Built &amp; Engineered By</span>
-          <span class="creator-name">Mohammed Adnan</span>
-        </div>
+      <div class="result skeleton" id="skeleton" aria-hidden="true" hidden>
+        <div class="media"><i class="pic"></i><div class="lines"><i></i><i></i></div></div>
+        <div class="line-row"><i></i><i></i></div>
+        <div class="line-row"><i></i><i></i></div>
+        <div class="line-row"><i></i><i></i></div>
       </div>
-      <button type="button" class="share-chip" id="shareBtn">Share App</button>
+
+      <section class="result" id="result" hidden>
+        <div class="media">
+          <img id="thumb" alt="" referrerpolicy="no-referrer" />
+          <div>
+            <h2 id="title"></h2>
+            <div class="soft" id="info"></div>
+          </div>
+        </div>
+        <div class="choices">
+          <div class="switch" role="group" aria-label="What to save">
+            <button type="button" data-tab="video">Video</button>
+            <button type="button" data-tab="audio">Audio only</button>
+          </div>
+          <div class="switch" role="group" aria-label="File type" id="kindSwitch">
+            <button type="button" data-kind="small">Fastest</button>
+            <button type="button" data-kind="compatible">Plays everywhere</button>
+          </div>
+        </div>
+        <p class="hint soft" id="hint"></p>
+        <ul class="rows" id="rows"></ul>
+        <p class="empty soft limit" id="limit" hidden></p>
+      </section>
+
+      <section class="result carried" id="carried" hidden>
+        <h2>From your earlier links</h2>
+        <ul class="rows" id="carriedRows"></ul>
+      </section>
+    </main>
+    <footer>
+      <span>Built by <strong>Mohammed Adnan</strong></span>
+      <button type="button" class="plain" id="shareBtn">Copy app link</button>
     </footer>
   </div>
 
   <script>
-    const form = document.getElementById("dlForm");
-    const urlInput = document.getElementById("url");
-    const clearBtn = document.getElementById("clearBtn");
-    const detectPill = document.getElementById("detectPill");
-    const storyHint = document.getElementById("storyHint");
-    const browserSelect = document.getElementById("browser");
-    const btn = document.getElementById("submitBtn");
-    const spinner = document.getElementById("spinner");
-    const dlIcon = document.getElementById("dlIcon");
-    const btnText = document.getElementById("btnText");
-    const progressTrack = document.getElementById("progressTrack");
-    const statusEl = document.getElementById("status");
-    const modeInput = document.getElementById("mode");
-    const historyBox = document.getElementById("historyBox");
-    const historyList = document.getElementById("historyList");
-    const shareBtn = document.getElementById("shareBtn");
+    const $ = id => document.getElementById(id);
+    const make = (tag, className, text) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    };
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    const mb = bytes => (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + " MB";
 
-    function inspectUrl(val) {
-      const lower = val.trim().toLowerCase();
-      clearBtn.style.display = lower ? "inline-block" : "none";
+    let media = null;
+    let tab = "video";
+    let rowCache = new Map();
+    let lookup = null;
 
-      if (lower.includes("/stories/")) {
-        detectPill.textContent = "Story Link";
-        detectPill.className = "detect-pill story";
-        storyHint.style.display = browserSelect.value ? "none" : "block";
-      } else if (lower.includes("/reel/") || lower.includes("/p/") || lower.includes("/tv/")) {
-        detectPill.textContent = "Public Media";
-        detectPill.className = "detect-pill reel";
-        storyHint.style.display = "none";
-      } else {
-        detectPill.textContent = "Ready";
-        detectPill.className = "detect-pill";
-        storyHint.style.display = "none";
-      }
+    // Devices that can't play AV1 start on the option that plays everywhere.
+    const playsAv1 = document.createElement("video").canPlayType('video/mp4; codecs="av01.0.08M.08"') !== "";
+    let kind = playsAv1 ? "small" : "compatible";
+    try { kind = localStorage.getItem("kind") || kind; } catch {}
+
+    function setStatus(text, isError) {
+      $("status").textContent = text;
+      $("status").hidden = !text;
+      $("status").classList.toggle("error", !!isError);
     }
 
-    urlInput.addEventListener("input", () => inspectUrl(urlInput.value));
-    browserSelect.addEventListener("change", () => inspectUrl(urlInput.value));
+    async function api(path, options) {
+      const res = await fetch(path, options);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const error = new Error(typeof data.detail === "string" ? data.detail : `Request failed (${res.status})`);
+        error.status = res.status;
+        throw error;
+      }
+      return data;
+    }
 
-    clearBtn.addEventListener("click", () => {
-      urlInput.value = "";
-      statusEl.textContent = "";
-      inspectUrl("");
-      urlInput.focus();
-    });
+    function saveFile(jobId) {
+      const a = document.createElement("a");
+      a.href = `/jobs/${jobId}/file`;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
 
-    document.querySelectorAll(".mode-card").forEach(card => {
-      const selectMode = () => {
-        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        modeInput.value = card.dataset.mode;
+    function makeRow(item, mode, source) {
+      const el = make("li", "row");
+      const bar = make("div", "bar");
+      const body = make("div", "body");
+      const note = make("div", "note", item.note);
+      const btn = make("button", "primary", "Download");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Download ${item.quality}`);
+      const tag = make("div", "tag", "Best for most people");
+      const words = make("div", "words");
+      words.append(tag, note);
+      body.append(make("div", "quality", item.quality), words);
+      if (item.stream_url) {
+        const open = make("a", "open", "Open");
+        open.href = item.stream_url;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        body.append(open);
+      }
+      body.append(btn);
+      el.append(bar, body);
+
+      const row = { el, title: source.title, running: false };
+      let jobId = null;
+      let cancelled = false;
+      row.setPick = on => {
+        el.classList.toggle("pick", on);
+        tag.hidden = !on;
       };
-      card.addEventListener("click", selectMode);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selectMode();
+      row.setPick(false);
+      // The same file can appear under both file types with a different note.
+      row.setNote = text => {
+        item.note = text;
+        if (!row.running && !jobId && !el.classList.contains("failed")) note.textContent = text;
+      };
+
+      const label = text => {
+        btn.textContent = text;
+        btn.setAttribute("aria-label", `${text} ${item.quality}`);
+        btn.classList.toggle("quiet", text === "Cancel");
+      };
+      const progress = fraction => {
+        el.classList.toggle("unknown", fraction === null);
+        bar.style.transform = fraction === null ? "" : `scaleX(${fraction})`;
+      };
+
+      async function run() {
+        row.running = true;
+        cancelled = false;
+        jobId = null;
+        el.classList.remove("failed");
+        label("Cancel");
+        note.textContent = "Starting";
+        progress(0);
+        try {
+          const started = await api("/jobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: source.url, browser: source.browser, format_id: item.format_id, mode }),
+          });
+          jobId = started.id;
+          if (cancelled) await api(`/jobs/${jobId}`, { method: "DELETE" }).catch(() => {});
+          let misses = 0;
+          const startedAt = Date.now();
+          while (!cancelled) {
+            let job;
+            try {
+              job = await api(`/jobs/${jobId}`);
+              misses = 0;
+            } catch (err) {
+              // Ride out a brief connection drop.
+              if (err.status || ++misses > 8) throw err;
+              await wait(1000);
+              continue;
+            }
+            if (cancelled) break;
+            if (job.state === "error") throw new Error(job.error);
+            if (job.state === "ready") {
+              progress(1);
+              note.textContent = "Ready. Check your browser's downloads.";
+              label("Save again");
+              saveFile(jobId);
+              return;
+            }
+            if (job.state === "queued") {
+              note.textContent = "Waiting for another download to finish";
+            } else if (job.state === "merging") {
+              progress(1);
+              note.textContent = "Joining picture and sound";
+            } else if (job.downloaded) {
+              const part = item.bytes ? Math.min(job.downloaded / item.bytes, 0.99) : null;
+              progress(part);
+              const amount = part === null ? mb(job.downloaded) : `${Math.round(part * 100)}% of ${mb(item.bytes)}`;
+              note.textContent = amount + (job.speed ? `, ${mb(job.speed)}/s` : "");
+            } else if (Date.now() - startedAt > 4000) {
+              // The site can refuse a new link; the server then gets another.
+              note.textContent = "Waiting for the site to send the video";
+            }
+            await wait(500);
+          }
+          jobId = null;
+          progress(0);
+          note.textContent = item.note;
+          label("Download");
+        } catch (err) {
+          jobId = null;
+          progress(0);
+          el.classList.add("failed");
+          note.textContent = err.status || err.name !== "TypeError" ? err.message : "Can't reach the server. Check your connection.";
+          label("Try again");
+        } finally {
+          row.running = false;
+          btn.disabled = false;
+        }
+      }
+
+      btn.addEventListener("click", async () => {
+        if (row.running) {
+          cancelled = true;
+          btn.disabled = true;
+          note.textContent = "Cancelling";
+          if (jobId) api(`/jobs/${jobId}`, { method: "DELETE" }).catch(() => {});
+        } else if (jobId) {
+          // The server keeps finished files for a short while.
+          try {
+            await api(`/jobs/${jobId}`);
+            saveFile(jobId);
+          } catch { run(); }
+        } else {
+          run();
         }
       });
-    });
+      return row;
+    }
 
-    document.getElementById("pasteBtn").addEventListener("click", async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        urlInput.value = text;
-        inspectUrl(text);
-      } catch {
-        urlInput.focus();
+    function currentItems() {
+      if (tab === "audio") {
+        return media.audios.map(a => ({ ...a, note: [a.size, a.ext.toUpperCase()].filter(Boolean).join(" ") }));
       }
-    });
+      return media.videos.map(v => {
+        const file = v[kind] || v.small;
+        const notes = [file.size || "Size not known"];
+        if (v.fps > 30) notes.push(`${v.fps} fps`);
+        if (kind === "compatible" && !v.compatible) notes.push("may not play on older devices");
+        return { ...file, quality: v.quality, note: notes.join(", ") };
+      });
+    }
 
-    shareBtn.addEventListener("click", async () => {
-      const shareData = {
-        title: "InstaVault — Built by Mohammed Adnan",
-        text: "Download Instagram Reels, MP3 audio, and Stories:",
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(shareData); return; } catch {}
-      }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        const oldText = shareBtn.textContent;
-        shareBtn.textContent = "Copied!";
-        setTimeout(() => { shareBtn.textContent = oldText; }, 1600);
-      } catch {}
-    });
+    function render() {
+      document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+      document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+      const hasChoice = media.videos.some(v => v.compatible && v.compatible.format_id !== v.small.format_id);
+      $("kindSwitch").hidden = $("hint").hidden = tab === "audio" || !hasChoice;
+      $("hint").textContent = kind === "small"
+        ? "Smallest files, so they download quickest. Older phones and TVs may not play them."
+        : "Files that play on almost any device. They are larger and take longer.";
 
-    function renderHistory() {
-      const items = JSON.parse(localStorage.getItem("instavault_history") || "[]");
+      $("limit").hidden = !media.limit_mb;
+      $("limit").textContent = `Files over ${media.limit_mb} MB aren't offered here, to keep the app running for everyone.`;
+
+      const items = currentItems();
+      // Lead with the best quality up to 1080p: sharp on most screens, not huge.
+      const best = tab === "video" ? items.findIndex(i => parseInt(i.quality) <= 1080) : 0;
+      const pick = items.length > 1 ? items[Math.max(best, 0)] : null;
+      if (pick) items.unshift(...items.splice(items.indexOf(pick), 1));
+      $("rows").replaceChildren(...items.map(item => {
+        const key = `${tab}:${item.format_id}`;
+        if (!rowCache.has(key)) rowCache.set(key, makeRow(item, tab, media));
+        rowCache.get(key).setNote(item.note);
+        rowCache.get(key).setPick(item === pick);
+        return rowCache.get(key).el;
+      }));
       if (!items.length) {
-        historyBox.style.display = "none";
-        return;
+        $("rows").append(make("li", "empty soft", tab === "audio"
+          ? "This post has no separate audio. Download the video instead."
+          : media.limit_mb ? "Every version of this video is too large." : "No video found in this post."));
       }
-      historyBox.style.display = "block";
-      historyList.innerHTML = items.map(item => `
-        <div class="history-item">
-          <span class="name" title="${item.filename}">${item.filename}</span>
-          <span class="history-tag">${item.mode.toUpperCase()}</span>
-        </div>
-      `).join("");
     }
 
-    function saveHistory(filename, mode) {
-      const items = JSON.parse(localStorage.getItem("instavault_history") || "[]");
-      items.unshift({ filename, mode });
-      localStorage.setItem("instavault_history", JSON.stringify(items.slice(0, 4)));
-      renderHistory();
+    function carryOverRunning() {
+      for (const row of rowCache.values()) {
+        if (!row.running) continue;
+        row.el.querySelector(".body").before(make("div", "from", row.title));
+        row.setPick(false);
+        $("carriedRows").append(row.el);
+        $("carried").hidden = false;
+      }
+      rowCache = new Map();
     }
 
-    document.getElementById("clearHist").addEventListener("click", () => {
-      localStorage.removeItem("instavault_history");
-      renderHistory();
-    });
-
-    renderHistory();
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const url = urlInput.value.trim();
-      const mode = modeInput.value;
-      const browser = browserSelect.value;
-
-      btn.disabled = true;
-      spinner.style.display = "block";
-      dlIcon.style.display = "none";
-      progressTrack.style.display = "block";
-      btnText.textContent = mode === "audio" ? "Extracting MP3..." : "Downloading Video...";
-      statusEl.className = "";
-      statusEl.textContent = "Connecting to Instagram & processing stream...";
-
-      const params = new URLSearchParams({ url, mode });
-      if (browser) params.append("browser", browser);
-
+    async function fetchMedia() {
+      const url = $("urlInput").value.trim();
+      const browser = $("browserSel").value;
+      if (lookup) lookup.abort();
+      const mine = lookup = new AbortController();
+      $("fetchBtn").disabled = true;
+      $("fetchBtn").textContent = "Looking";
+      setStatus("Finding the available qualities. This takes a few seconds.");
+      $("skeleton").hidden = false;
+      $("result").hidden = $("intro").hidden = true;
       try {
-        const res = await fetch(`/download?${params.toString()}`);
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.detail || `Request failed (${res.status})`);
-        }
-
-        const disposition = res.headers.get("content-disposition") || "";
-        const match = disposition.match(/filename="?([^"]+)"?/i);
-        const fallbackExt = mode === "audio" ? "mp3" : "mp4";
-        const filename = match ? match[1] : `instagram_media.${fallbackExt}`;
-
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = objectUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(objectUrl);
-
-        saveHistory(filename, mode);
-        statusEl.className = "success";
-        statusEl.textContent = `Downloaded: ${filename}`;
+        const data = await api(`/inspect?${new URLSearchParams({ url, browser })}`, { signal: mine.signal });
+        carryOverRunning();
+        media = { ...data, url, browser };
+        tab = data.videos.length || !data.audios.length ? "video" : "audio";
+        $("title").textContent = data.title;
+        $("info").textContent = [data.uploader, /^\d+$/.test(data.duration) ? `0:${data.duration.padStart(2, "0")}` : data.duration].filter(Boolean).join(", ");
+        $("thumb").hidden = !data.thumbnail;
+        $("thumb").removeAttribute("src");
+        if (data.thumbnail) $("thumb").src = data.thumbnail;
+        render();
+        setStatus("");
       } catch (err) {
-        statusEl.className = "error";
-        statusEl.textContent = err.message;
+        if (err.name === "AbortError") return;
+        setStatus(err.name === "TypeError" ? "Can't reach the server. Check your connection." : err.message, true);
       } finally {
-        btn.disabled = false;
-        spinner.style.display = "none";
-        dlIcon.style.display = "block";
-        progressTrack.style.display = "none";
-        btnText.textContent = "Download Media";
+        if (lookup === mine) {
+          lookup = null;
+          $("skeleton").hidden = true;
+          $("result").hidden = !media;
+          $("intro").hidden = !!media;
+          $("fetchBtn").disabled = false;
+          $("fetchBtn").textContent = "Show qualities";
+        }
       }
+    }
+
+    const looksRight = text => /^https?:\/\/((www|m)\.)?(youtube\.com|youtu\.be|instagram\.com)\/\S+$/i.test(text.trim());
+
+    $("loginHelp").hidden = !["localhost", "127.0.0.1"].includes(location.hostname);
+    $("form").addEventListener("submit", e => { e.preventDefault(); fetchMedia(); });
+    // Pasting a full link starts the lookup, so there's no second tap.
+    $("urlInput").addEventListener("paste", () => setTimeout(() => {
+      if (looksRight($("urlInput").value)) fetchMedia();
+    }));
+    $("pasteBtn").addEventListener("click", async () => {
+      try {
+        $("urlInput").value = (await navigator.clipboard.readText()).trim();
+        if (looksRight($("urlInput").value)) fetchMedia();
+      } catch {
+        $("urlInput").focus();
+        setStatus("Your browser blocked clipboard access. Paste the link into the box yourself.");
+      }
+    });
+    $("thumb").addEventListener("error", () => { $("thumb").hidden = true; });
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
+    document.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => {
+      kind = b.dataset.kind;
+      try { localStorage.setItem("kind", kind); } catch {}
+      render();
+    }));
+    $("shareBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        $("shareBtn").textContent = "Copied";
+      } catch {
+        $("shareBtn").textContent = "Copy it from the address bar";
+      }
+      setTimeout(() => { $("shareBtn").textContent = "Copy app link"; }, 1800);
     });
   </script>
 </body>
